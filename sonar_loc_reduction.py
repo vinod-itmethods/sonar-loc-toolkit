@@ -353,8 +353,8 @@ def is_long_lived(b):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--org", required=True, help="SonarQube Cloud organization key")
-    ap.add_argument("--host", default="https://sonarcloud.io",
-                    help="https://sonarcloud.io (default) or https://sonarqube.us")
+    ap.add_argument("--host", default="https://sonarqube.us",
+                    help="https://sonarqube.us (default, US region) or https://sonarcloud.io (EU region)")
     ap.add_argument("--project", help="analyze one project key only")
     ap.add_argument("--top", type=int, default=50, help="deep-analyze the N largest projects (default 50)")
     ap.add_argument("--limit", type=int, default=0, help="only rank the first N projects listed (testing)")

@@ -98,7 +98,7 @@ def split(cell):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--org", required=True, help="SonarQube Cloud organization key (recorded in logs)")
-    ap.add_argument("--host", default="https://sonarcloud.io", help="or https://sonarqube.us")
+    ap.add_argument("--host", default="https://sonarqube.us", help="or https://sonarcloud.io (EU region)")
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--plan", help="5_exclusion_plan.csv from sonar_loc_reduction.py (rows with apply=yes)")
     src.add_argument("--rollback", help="backup CSV written by an earlier --apply run")

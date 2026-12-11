@@ -117,12 +117,32 @@ scripts read it on every run.
 | What | Details |
 |---|---|
 | Python 3.8 or newer | `python3 --version`. Uses only the standard library: nothing to `pip install`. |
-| Network access | HTTPS to `https://sonarcloud.io` (or `https://sonarqube.us` for the US region). |
-| SonarQube Cloud organization key | Shown in the URL: `https://sonarcloud.io/organizations/<org-key>` |
+| Network access | HTTPS to `https://sonarqube.us` (or `https://sonarcloud.io` for the EU region). |
+| SonarQube Cloud organization key | Shown in the URL: `https://sonarqube.us/organizations/<org-key>` |
 | A SonarQube Cloud token | **My Account > Security > Generate Token**. Step 3 (analyze) needs *Browse* on the projects to analyze. Step 6 (apply) needs *Administer* on the projects (an org admin token is simplest for bulk). |
 
 Runs on macOS, Linux and Windows. On Windows use `py` instead of `python3` and `set` (cmd) or
 `$env:` (PowerShell) instead of `export`.
+
+### SonarQube Cloud region
+
+Both scripts connect to the **US region (`https://sonarqube.us`) by default**. Check the address
+you use to sign in to SonarQube Cloud:
+
+| You sign in at | Region | What to do |
+|---|---|---|
+| `https://sonarqube.us` | US | Nothing: this is the default. |
+| `https://sonarcloud.io` | EU | Add `--host https://sonarcloud.io` to **every** command (analyze, dry run, apply, rollback). |
+
+EU example:
+
+```bash
+python3 sonar_loc_reduction.py --org <org-key> --top 5 --host https://sonarcloud.io
+python3 sonar_apply_exclusions.py --org <org-key> --plan loc_reduction/5_exclusion_plan.csv --host https://sonarcloud.io
+```
+
+A token only works in the region where it was created. Using the wrong region gives
+`HTTP Error 401` or `HTTP Error 404`.
 
 ---
 
@@ -172,7 +192,7 @@ python3 sonar_loc_reduction.py --org <org-key> --top 5
 ```
 
 Options:
-- `--host https://sonarqube.us` if your organization is in the US region
+- `--host https://sonarcloud.io` if your organization is in the EU region (default is `https://sonarqube.us`)
 - `--project <project-key>` to analyze a single project
 - `--top 50` (or more) once you are happy with the first results
 - `--org-exclusions "pattern1,pattern2"` if your organization already sets exclusions at org level
@@ -389,8 +409,8 @@ In `apply_runs/`: a backup and a log for each `--apply` run. Keep these until yo
 | Error | Cause and fix |
 |---|---|
 | `unrecognized arguments` | A `--` became a long dash `—` when pasted. Retype the command. |
-| `HTTP Error 404` | Wrong organization key (check for a pasted `—` instead of `-`), or wrong region: add `--host https://sonarqube.us`. |
-| `HTTP Error 401` | `SONAR_TOKEN` is not set in this terminal, or the token has expired. |
+| `HTTP Error 404` | Wrong organization key (check for a pasted `—` instead of `-`), or wrong region: add `--host https://sonarcloud.io` for EU organizations. |
+| `HTTP Error 401` | `SONAR_TOKEN` is not set in this terminal, the token has expired, or the token is from the other region (see [SonarQube Cloud region](#sonarqube-cloud-region)). |
 | `HTTP Error 403` | The token's user lacks permission: *Browse* for step 3, *Administer* for step 6. |
 | SSL or connection errors behind a corporate proxy | Set `HTTPS_PROXY=http://<proxy-host>:<port>` before running. |
 
