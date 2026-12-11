@@ -1,0 +1,77 @@
+# Critical files: the toolkit never adds an exclusion that would stop these from being scanned.
+#
+# Both scripts read this list:
+#   - sonar_loc_reduction.py never suggests a pattern that matches one of these files, and
+#     drops any pattern in the plan that does (listed in the plan's blocked_patterns column).
+#   - sonar_apply_exclusions.py checks every new pattern again before applying it, including
+#     patterns typed into the plan by hand, and skips any that match.
+#
+# One pattern per line, SonarQube wildcard syntax (** = any folders, * = any characters
+# within a folder name). Matching ignores upper/lower case. Lines starting with # are comments.
+# Add your own entries as needed.
+
+# --- Build and dependency descriptors
+**/pom.xml
+**/package.json
+**/build.gradle
+**/build.gradle.kts
+**/settings.gradle
+**/settings.gradle.kts
+**/requirements*.txt
+**/pyproject.toml
+**/go.mod
+**/*.csproj
+**/*.vbproj
+**/*.fsproj
+**/*.sln
+**/*.props
+**/*.targets
+**/nuget.config
+
+# --- Application and platform configuration with security rules
+**/web.config
+**/app.config
+**/web.xml
+**/AndroidManifest.xml
+
+# --- Containers
+**/Dockerfile
+**/Dockerfile.*
+**/*.dockerfile
+**/docker-compose*.yml
+**/docker-compose*.yaml
+
+# --- CI/CD pipelines
+**/.github/**
+**/.circleci/**
+**/.gitlab-ci.yml
+**/.gitlab-ci.yaml
+**/azure-pipelines*.yml
+**/azure-pipelines*.yaml
+**/bitbucket-pipelines.yml
+**/buildspec.yml
+**/buildspec.yaml
+**/Jenkinsfile
+
+# --- Infrastructure as code
+**/*.tf
+**/*.tfvars
+**/Chart.yaml
+**/Chart.yml
+**/kustomization.yaml
+**/kustomization.yml
+**/serverless.yml
+**/serverless.yaml
+**/template.yml
+**/template.yaml
+**/helm/**
+**/charts/**
+**/k8s/**
+**/kubernetes/**
+**/manifests/**
+**/deploy/**
+**/deployment/**
+**/infra/**
+**/cloudformation/**
+**/cfn/**
+**/terraform/**

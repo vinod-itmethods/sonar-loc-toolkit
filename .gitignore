@@ -1,0 +1,6 @@
+__pycache__/
+loc_reduction/
+loc_out/
+apply_runs/
+real_out/
+mock_out/

@@ -1,0 +1,403 @@
+<?xml version="1.0"?>
+<settings>
+  <setting name="feature.0">
+    <enabled>true</enabled>
+    <timeout>0</timeout>
+  </setting>
+  <setting name="feature.1">
+    <enabled>true</enabled>
+    <timeout>10</timeout>
+  </setting>
+  <setting name="feature.2">
+    <enabled>true</enabled>
+    <timeout>20</timeout>
+  </setting>
+  <setting name="feature.3">
+    <enabled>true</enabled>
+    <timeout>30</timeout>
+  </setting>
+  <setting name="feature.4">
+    <enabled>true</enabled>
+    <timeout>40</timeout>
+  </setting>
+  <setting name="feature.5">
+    <enabled>true</enabled>
+    <timeout>50</timeout>
+  </setting>
+  <setting name="feature.6">
+    <enabled>true</enabled>
+    <timeout>60</timeout>
+  </setting>
+  <setting name="feature.7">
+    <enabled>true</enabled>
+    <timeout>70</timeout>
+  </setting>
+  <setting name="feature.8">
+    <enabled>true</enabled>
+    <timeout>80</timeout>
+  </setting>
+  <setting name="feature.9">
+    <enabled>true</enabled>
+    <timeout>90</timeout>
+  </setting>
+  <setting name="feature.10">
+    <enabled>true</enabled>
+    <timeout>100</timeout>
+  </setting>
+  <setting name="feature.11">
+    <enabled>true</enabled>
+    <timeout>110</timeout>
+  </setting>
+  <setting name="feature.12">
+    <enabled>true</enabled>
+    <timeout>120</timeout>
+  </setting>
+  <setting name="feature.13">
+    <enabled>true</enabled>
+    <timeout>130</timeout>
+  </setting>
+  <setting name="feature.14">
+    <enabled>true</enabled>
+    <timeout>140</timeout>
+  </setting>
+  <setting name="feature.15">
+    <enabled>true</enabled>
+    <timeout>150</timeout>
+  </setting>
+  <setting name="feature.16">
+    <enabled>true</enabled>
+    <timeout>160</timeout>
+  </setting>
+  <setting name="feature.17">
+    <enabled>true</enabled>
+    <timeout>170</timeout>
+  </setting>
+  <setting name="feature.18">
+    <enabled>true</enabled>
+    <timeout>180</timeout>
+  </setting>
+  <setting name="feature.19">
+    <enabled>true</enabled>
+    <timeout>190</timeout>
+  </setting>
+  <setting name="feature.20">
+    <enabled>true</enabled>
+    <timeout>200</timeout>
+  </setting>
+  <setting name="feature.21">
+    <enabled>true</enabled>
+    <timeout>210</timeout>
+  </setting>
+  <setting name="feature.22">
+    <enabled>true</enabled>
+    <timeout>220</timeout>
+  </setting>
+  <setting name="feature.23">
+    <enabled>true</enabled>
+    <timeout>230</timeout>
+  </setting>
+  <setting name="feature.24">
+    <enabled>true</enabled>
+    <timeout>240</timeout>
+  </setting>
+  <setting name="feature.25">
+    <enabled>true</enabled>
+    <timeout>250</timeout>
+  </setting>
+  <setting name="feature.26">
+    <enabled>true</enabled>
+    <timeout>260</timeout>
+  </setting>
+  <setting name="feature.27">
+    <enabled>true</enabled>
+    <timeout>270</timeout>
+  </setting>
+  <setting name="feature.28">
+    <enabled>true</enabled>
+    <timeout>280</timeout>
+  </setting>
+  <setting name="feature.29">
+    <enabled>true</enabled>
+    <timeout>290</timeout>
+  </setting>
+  <setting name="feature.30">
+    <enabled>true</enabled>
+    <timeout>300</timeout>
+  </setting>
+  <setting name="feature.31">
+    <enabled>true</enabled>
+    <timeout>310</timeout>
+  </setting>
+  <setting name="feature.32">
+    <enabled>true</enabled>
+    <timeout>320</timeout>
+  </setting>
+  <setting name="feature.33">
+    <enabled>true</enabled>
+    <timeout>330</timeout>
+  </setting>
+  <setting name="feature.34">
+    <enabled>true</enabled>
+    <timeout>340</timeout>
+  </setting>
+  <setting name="feature.35">
+    <enabled>true</enabled>
+    <timeout>350</timeout>
+  </setting>
+  <setting name="feature.36">
+    <enabled>true</enabled>
+    <timeout>360</timeout>
+  </setting>
+  <setting name="feature.37">
+    <enabled>true</enabled>
+    <timeout>370</timeout>
+  </setting>
+  <setting name="feature.38">
+    <enabled>true</enabled>
+    <timeout>380</timeout>
+  </setting>
+  <setting name="feature.39">
+    <enabled>true</enabled>
+    <timeout>390</timeout>
+  </setting>
+  <setting name="feature.40">
+    <enabled>true</enabled>
+    <timeout>400</timeout>
+  </setting>
+  <setting name="feature.41">
+    <enabled>true</enabled>
+    <timeout>410</timeout>
+  </setting>
+  <setting name="feature.42">
+    <enabled>true</enabled>
+    <timeout>420</timeout>
+  </setting>
+  <setting name="feature.43">
+    <enabled>true</enabled>
+    <timeout>430</timeout>
+  </setting>
+  <setting name="feature.44">
+    <enabled>true</enabled>
+    <timeout>440</timeout>
+  </setting>
+  <setting name="feature.45">
+    <enabled>true</enabled>
+    <timeout>450</timeout>
+  </setting>
+  <setting name="feature.46">
+    <enabled>true</enabled>
+    <timeout>460</timeout>
+  </setting>
+  <setting name="feature.47">
+    <enabled>true</enabled>
+    <timeout>470</timeout>
+  </setting>
+  <setting name="feature.48">
+    <enabled>true</enabled>
+    <timeout>480</timeout>
+  </setting>
+  <setting name="feature.49">
+    <enabled>true</enabled>
+    <timeout>490</timeout>
+  </setting>
+  <setting name="feature.50">
+    <enabled>true</enabled>
+    <timeout>500</timeout>
+  </setting>
+  <setting name="feature.51">
+    <enabled>true</enabled>
+    <timeout>510</timeout>
+  </setting>
+  <setting name="feature.52">
+    <enabled>true</enabled>
+    <timeout>520</timeout>
+  </setting>
+  <setting name="feature.53">
+    <enabled>true</enabled>
+    <timeout>530</timeout>
+  </setting>
+  <setting name="feature.54">
+    <enabled>true</enabled>
+    <timeout>540</timeout>
+  </setting>
+  <setting name="feature.55">
+    <enabled>true</enabled>
+    <timeout>550</timeout>
+  </setting>
+  <setting name="feature.56">
+    <enabled>true</enabled>
+    <timeout>560</timeout>
+  </setting>
+  <setting name="feature.57">
+    <enabled>true</enabled>
+    <timeout>570</timeout>
+  </setting>
+  <setting name="feature.58">
+    <enabled>true</enabled>
+    <timeout>580</timeout>
+  </setting>
+  <setting name="feature.59">
+    <enabled>true</enabled>
+    <timeout>590</timeout>
+  </setting>
+  <setting name="feature.60">
+    <enabled>true</enabled>
+    <timeout>600</timeout>
+  </setting>
+  <setting name="feature.61">
+    <enabled>true</enabled>
+    <timeout>610</timeout>
+  </setting>
+  <setting name="feature.62">
+    <enabled>true</enabled>
+    <timeout>620</timeout>
+  </setting>
+  <setting name="feature.63">
+    <enabled>true</enabled>
+    <timeout>630</timeout>
+  </setting>
+  <setting name="feature.64">
+    <enabled>true</enabled>
+    <timeout>640</timeout>
+  </setting>
+  <setting name="feature.65">
+    <enabled>true</enabled>
+    <timeout>650</timeout>
+  </setting>
+  <setting name="feature.66">
+    <enabled>true</enabled>
+    <timeout>660</timeout>
+  </setting>
+  <setting name="feature.67">
+    <enabled>true</enabled>
+    <timeout>670</timeout>
+  </setting>
+  <setting name="feature.68">
+    <enabled>true</enabled>
+    <timeout>680</timeout>
+  </setting>
+  <setting name="feature.69">
+    <enabled>true</enabled>
+    <timeout>690</timeout>
+  </setting>
+  <setting name="feature.70">
+    <enabled>true</enabled>
+    <timeout>700</timeout>
+  </setting>
+  <setting name="feature.71">
+    <enabled>true</enabled>
+    <timeout>710</timeout>
+  </setting>
+  <setting name="feature.72">
+    <enabled>true</enabled>
+    <timeout>720</timeout>
+  </setting>
+  <setting name="feature.73">
+    <enabled>true</enabled>
+    <timeout>730</timeout>
+  </setting>
+  <setting name="feature.74">
+    <enabled>true</enabled>
+    <timeout>740</timeout>
+  </setting>
+  <setting name="feature.75">
+    <enabled>true</enabled>
+    <timeout>750</timeout>
+  </setting>
+  <setting name="feature.76">
+    <enabled>true</enabled>
+    <timeout>760</timeout>
+  </setting>
+  <setting name="feature.77">
+    <enabled>true</enabled>
+    <timeout>770</timeout>
+  </setting>
+  <setting name="feature.78">
+    <enabled>true</enabled>
+    <timeout>780</timeout>
+  </setting>
+  <setting name="feature.79">
+    <enabled>true</enabled>
+    <timeout>790</timeout>
+  </setting>
+  <setting name="feature.80">
+    <enabled>true</enabled>
+    <timeout>800</timeout>
+  </setting>
+  <setting name="feature.81">
+    <enabled>true</enabled>
+    <timeout>810</timeout>
+  </setting>
+  <setting name="feature.82">
+    <enabled>true</enabled>
+    <timeout>820</timeout>
+  </setting>
+  <setting name="feature.83">
+    <enabled>true</enabled>
+    <timeout>830</timeout>
+  </setting>
+  <setting name="feature.84">
+    <enabled>true</enabled>
+    <timeout>840</timeout>
+  </setting>
+  <setting name="feature.85">
+    <enabled>true</enabled>
+    <timeout>850</timeout>
+  </setting>
+  <setting name="feature.86">
+    <enabled>true</enabled>
+    <timeout>860</timeout>
+  </setting>
+  <setting name="feature.87">
+    <enabled>true</enabled>
+    <timeout>870</timeout>
+  </setting>
+  <setting name="feature.88">
+    <enabled>true</enabled>
+    <timeout>880</timeout>
+  </setting>
+  <setting name="feature.89">
+    <enabled>true</enabled>
+    <timeout>890</timeout>
+  </setting>
+  <setting name="feature.90">
+    <enabled>true</enabled>
+    <timeout>900</timeout>
+  </setting>
+  <setting name="feature.91">
+    <enabled>true</enabled>
+    <timeout>910</timeout>
+  </setting>
+  <setting name="feature.92">
+    <enabled>true</enabled>
+    <timeout>920</timeout>
+  </setting>
+  <setting name="feature.93">
+    <enabled>true</enabled>
+    <timeout>930</timeout>
+  </setting>
+  <setting name="feature.94">
+    <enabled>true</enabled>
+    <timeout>940</timeout>
+  </setting>
+  <setting name="feature.95">
+    <enabled>true</enabled>
+    <timeout>950</timeout>
+  </setting>
+  <setting name="feature.96">
+    <enabled>true</enabled>
+    <timeout>960</timeout>
+  </setting>
+  <setting name="feature.97">
+    <enabled>true</enabled>
+    <timeout>970</timeout>
+  </setting>
+  <setting name="feature.98">
+    <enabled>true</enabled>
+    <timeout>980</timeout>
+  </setting>
+  <setting name="feature.99">
+    <enabled>true</enabled>
+    <timeout>990</timeout>
+  </setting>
+</settings>

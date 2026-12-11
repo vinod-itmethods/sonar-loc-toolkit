@@ -1,0 +1,122 @@
+server:
+  port: 8080
+feature0:
+  enabled: true
+  limit: 0
+feature1:
+  enabled: true
+  limit: 1
+feature2:
+  enabled: true
+  limit: 2
+feature3:
+  enabled: true
+  limit: 3
+feature4:
+  enabled: true
+  limit: 4
+feature5:
+  enabled: true
+  limit: 5
+feature6:
+  enabled: true
+  limit: 6
+feature7:
+  enabled: true
+  limit: 7
+feature8:
+  enabled: true
+  limit: 8
+feature9:
+  enabled: true
+  limit: 9
+feature10:
+  enabled: true
+  limit: 10
+feature11:
+  enabled: true
+  limit: 11
+feature12:
+  enabled: true
+  limit: 12
+feature13:
+  enabled: true
+  limit: 13
+feature14:
+  enabled: true
+  limit: 14
+feature15:
+  enabled: true
+  limit: 15
+feature16:
+  enabled: true
+  limit: 16
+feature17:
+  enabled: true
+  limit: 17
+feature18:
+  enabled: true
+  limit: 18
+feature19:
+  enabled: true
+  limit: 19
+feature20:
+  enabled: true
+  limit: 20
+feature21:
+  enabled: true
+  limit: 21
+feature22:
+  enabled: true
+  limit: 22
+feature23:
+  enabled: true
+  limit: 23
+feature24:
+  enabled: true
+  limit: 24
+feature25:
+  enabled: true
+  limit: 25
+feature26:
+  enabled: true
+  limit: 26
+feature27:
+  enabled: true
+  limit: 27
+feature28:
+  enabled: true
+  limit: 28
+feature29:
+  enabled: true
+  limit: 29
+feature30:
+  enabled: true
+  limit: 30
+feature31:
+  enabled: true
+  limit: 31
+feature32:
+  enabled: true
+  limit: 32
+feature33:
+  enabled: true
+  limit: 33
+feature34:
+  enabled: true
+  limit: 34
+feature35:
+  enabled: true
+  limit: 35
+feature36:
+  enabled: true
+  limit: 36
+feature37:
+  enabled: true
+  limit: 37
+feature38:
+  enabled: true
+  limit: 38
+feature39:
+  enabled: true
+  limit: 39
