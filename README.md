@@ -4,11 +4,6 @@ Finds lines of code that SonarQube Cloud counts toward your license but that usu
 analyzed as main code: tests, configuration (XML/JSON/YAML) and generated or vendored files. It then
 helps you exclude them in bulk, safely.
 
-> **Use at your own discretion.** This toolkit is provided by iTmethods as-is, without warranty,
-> to support your SonarQube Cloud engagement. It is not an official SonarSource product.
-> Review the generated plan before applying anything, start with 1 or 2 pilot projects, and keep the
-> backup files so every change can be rolled back. You remain responsible for the changes approved
-> and applied in your SonarQube Cloud organization.
 
 ## How it works
 
@@ -439,7 +434,11 @@ In `apply_runs/`: a backup and a log for each `--apply` run. Keep these until yo
 - **No warranty:** provided as-is. iTmethods is not liable for changes made with the toolkit.
 - **Questions:** contact your iTmethods Launchpad team.
 
-
+> **Use at your own discretion.** This toolkit is provided by iTmethods as-is, without warranty,
+> to support your SonarQube Cloud engagement. It is not an official SonarSource product.
+> Review the generated plan before applying anything, start with 1 or 2 pilot projects, and keep the
+> backup files so every change can be rolled back. You remain responsible for the changes approved
+> and applied in your SonarQube Cloud organization.
 ---
 
 Copyright © 2026 iTmethods. Licensed under the [Apache License 2.0](LICENSE).
