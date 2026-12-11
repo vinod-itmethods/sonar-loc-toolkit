@@ -20,7 +20,7 @@ Approximate non-blank lines: about 3,560 total, of which about 230 are real main
 2. In SonarQube Cloud: **+ > Analyze new project**, import the repo.
 3. In the project: **Administration > Analysis Method**, turn off Automatic Analysis (this walkthrough uses CI).
 4. Edit `sonar-project.properties`: set `sonar.organization` and `sonar.projectKey` (from the project Information page). Commit.
-5. GitHub repo **Settings > Secrets and variables > Actions**: add `SONAR_TOKEN`. If your org is in the US region, change `SONAR_HOST_URL` in `.github/workflows/sonar.yml` to `https://sonarqube.us`.
+5. GitHub repo **Settings > Secrets and variables > Actions**: add `SONAR_TOKEN`. If your org is in the EU region, change `SONAR_HOST_URL` in `.github/workflows/sonar.yml` to `https://sonarcloud.io`.
 6. Push. The workflow compiles the Java module and runs the scan.
 
 ## Walkthrough
