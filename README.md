@@ -438,3 +438,9 @@ In `apply_runs/`: a backup and a log for each `--apply` run. Keep these until yo
   only) and complete the [pilot checklist](#pilot-checklist).
 - **No warranty:** provided as-is. iTmethods is not liable for changes made with the toolkit.
 - **Questions:** contact your iTmethods Launchpad team.
+
+
+---
+
+Copyright © 2026 iTmethods. Licensed under the [Apache License 2.0](LICENSE).
+Provided as-is, without warranty. Not an official SonarSource product.
