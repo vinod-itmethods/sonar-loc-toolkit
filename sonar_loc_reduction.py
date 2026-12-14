@@ -608,6 +608,16 @@ def main():
         print(f"\n{len(errors)} error(s), first 5:")
         for k, e in errors[:5]:
             print(f"  {k}: {e}")
+    n404 = sum(1 for _, e in errors if e.startswith("HTTP 404"))
+    if n404 and n404 >= len(projects) / 2:
+        print(f"\n{n404} of {len(projects)} project(s) returned HTTP 404 when reading LOC, although the project\n"
+              "and branch lists were readable. SonarQube Cloud answers 404 when the token cannot view a\n"
+              "project. Check that:\n"
+              "  1. SONAR_TOKEN is a personal user token (My Account > Security), not a scoped\n"
+              "     organization token or an analysis-only token;\n"
+              "  2. that user has Browse permission on the projects (private projects are not visible\n"
+              "     to organization admins by default);\n"
+              "  3. the same user sees Lines of Code for one of these projects in the SonarQube UI.")
     print(f"\nReports written to {os.path.abspath(a.out)}/")
     if plan_rows:
         print("Next: review 5_exclusion_plan.csv, set apply=yes on approved rows, then run\n"

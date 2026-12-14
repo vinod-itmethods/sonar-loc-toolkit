@@ -49,6 +49,7 @@ class FailureCases(unittest.TestCase):
         self.assertIn("HTTP 404: Component key 'denied' not found", skipped["denied"]["detail"])   # reason shown
         self.assertIn("Skipped 1 project(s) never analyzed", out)
         self.assertIn("denied: HTTP 404: Component key 'denied' not found", out)
+        self.assertNotIn("returned HTTP 404 when reading LOC", out)                 # 1 of 4: no blanket hint
 
     def test_every_project_fails_still_writes_reports(self):
         self.srv.behaviors = {k: "denied" for k in self.srv.projects}
@@ -59,6 +60,8 @@ class FailureCases(unittest.TestCase):
         self.assertEqual(len(self.rows("0_skipped_and_errors.csv")), 4)
         self.assertEqual(self.rows("1_projects_ranked_by_loc.csv"), [])
         self.assertIn("0 across 0 projects", out)
+        self.assertIn("3 of 4 project(s) returned HTTP 404 when reading LOC", out)   # points to permissions
+        self.assertIn("Browse permission", out)
 
 
 if __name__ == "__main__":
