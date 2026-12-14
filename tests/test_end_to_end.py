@@ -69,7 +69,9 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(self.srv.settings["example_sample-repo"], planned.split(";"))  # unsafe pattern not applied
         self.assertIn("unchanged 2", self.run_py("sonar_apply_exclusions.py", "--plan", plan, "--out", runs, "--apply"))
 
-        backup = sorted(f for f in os.listdir(runs) if f.startswith("backup_"))[0]
+        # oldest backup = state before the first apply (two runs in one second get a "-2" suffix,
+        # which sorts before the plain name, so sort by length first)
+        backup = sorted((f for f in os.listdir(runs) if f.startswith("backup_")), key=lambda f: (len(f), f))[0]
         self.run_py("sonar_apply_exclusions.py", "--rollback", os.path.join(runs, backup), "--out", runs, "--apply")
         self.assertEqual(self.srv.settings, {})                                         # back to inherited / none
 

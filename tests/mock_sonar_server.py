@@ -6,6 +6,10 @@ Serves one org with two projects built from a local folder (default: fixtures/sa
   example_second-repo : main only, same files, so _org_common.properties has shared patterns
 Settings: example_second-repo inherits an org-level sonar.exclusions; api/settings/set, values and
 reset are kept in memory, so sonar_apply_exclusions.py can be tested end to end.
+Failure cases, set per project in server.behaviors (used by the tests):
+  "never"    : imported but never analyzed (branch has no analysisDate, measures return 404)
+  "nobranch" : main branch measures return 404 when the branch name is passed
+  "denied"   : measures always return 404 (user cannot browse the project)
 LOC per file = non-blank lines (real Sonar also drops comments, so it counts a little lower).
 
   python3 tests/mock_sonar_server.py --port 9999 &
@@ -72,11 +76,15 @@ class H(BaseHTTPRequestHandler):
             return self.send({"paging": {"total": len(comps)}, "components": comps})
         if u.path == "/api/project_branches/list":
             br = P[q["project"]]
-            return self.send({"branches": [{"name": n, "type": t, "isMain": m,
-                                            "analysisDate": "2026-12-01T00:00:00+0000"}
+            never = getattr(self.server, "behaviors", {}).get(q["project"]) == "never"
+            return self.send({"branches": [dict({"name": n, "type": t, "isMain": m},
+                                                **({} if never else {"analysisDate": "2026-12-01T00:00:00+0000"}))
                                            for n, (t, m, _) in br.items()]})
         if u.path in ("/api/measures/component", "/api/measures/component_tree"):
             br = P[q["component"]]
+            how = getattr(self.server, "behaviors", {}).get(q["component"])
+            if how in ("never", "denied") or (how == "nobranch" and q.get("branch")):
+                return self.send({"errors": [{"msg": f"Component key '{q['component']}' not found"}]}, 404)
             files = br[q.get("branch") or next(n for n, b in br.items() if b[1])][2]
             if u.path.endswith("component"):
                 tot = sum(f["ncloc"] for f in files)
