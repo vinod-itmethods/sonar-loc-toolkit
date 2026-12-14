@@ -248,6 +248,23 @@ def test_patterns(files):
 
 
 # ------------------------------------------------------------------ API
+def describe_body(e):
+    """Short reason from a Sonar error response, e.g. 'Component key ... not found'."""
+    try:
+        raw = e.read().decode(errors="ignore")
+        msgs = [m.get("msg", "") for m in json.loads(raw).get("errors", [])]
+        return "; ".join(m for m in msgs if m)[:200] or raw[:200]
+    except Exception:
+        return ""
+
+
+def describe(e):
+    if isinstance(e, urllib.error.HTTPError):
+        d = getattr(e, "detail", "")
+        return f"HTTP {e.code}" + (f": {d}" if d else "")
+    return str(e)
+
+
 class Sonar:
     def __init__(self, host, token, pause):
         self.host, self.pause = check_host(host), pause
@@ -267,6 +284,7 @@ class Sonar:
                 if e.code in (429, 500, 502, 503, 504) and attempt < 5:
                     time.sleep(2 ** attempt)
                     continue
+                e.detail = describe_body(e)
                 raise
             except urllib.error.URLError:
                 if attempt < 5:
@@ -309,14 +327,29 @@ class Sonar:
     def branches(self, project):
         return self.get("api/project_branches/list", project=project).get("branches", [])
 
-    def ncloc(self, project, branch):
+    def ncloc(self, project, branch, is_main=False):
         params = {"component": project, "metricKeys": "ncloc"}
         if branch:
             params["branch"] = branch
-        m = self.get("api/measures/component", **params)["component"].get("measures", [])
+        try:
+            data = self.get("api/measures/component", **params)
+        except urllib.error.HTTPError as e:
+            if e.code != 404 or not is_main:
+                raise
+            params.pop("branch", None)          # some setups only answer the main branch without it
+            data = self.get("api/measures/component", **params)
+        m = data["component"].get("measures", [])
         return int(next((x.get("value", 0) for x in m if x["metric"] == "ncloc"), 0) or 0)
 
-    def files(self, project, branch):
+    def files(self, project, branch, is_main=False):
+        try:
+            return self._files(project, branch)
+        except urllib.error.HTTPError as e:
+            if e.code != 404 or not is_main or not branch:
+                raise
+            return self._files(project, None)    # main branch: retry without the branch parameter
+
+    def _files(self, project, branch):
         """All main-code files (qualifier FIL) with ncloc. Test files (UTS)
         are already excluded from LOC by Sonar, so they are not fetched."""
         out, page, truncated = [], 1, False
@@ -381,18 +414,24 @@ def main():
     if a.limit:
         projects = projects[: a.limit]
     print(f"Ranking {len(projects)} project(s) by largest long-lived branch ...")
-    ranked, branch_rows, types_seen, errors = [], [], Counter(), []
+    ranked, branch_rows, types_seen, errors, not_analyzed = [], [], Counter(), [], []
+    is_main_of = {}
     for i, (key, name) in enumerate(projects, 1):
         try:
-            sizes = []
+            sizes, main_names = [], set()
             for b in s.branches(key):
                 types_seen[(b.get("type") or "?")] += 1
                 long_lived = is_long_lived(b)
                 if not long_lived and not a.include_short:
                     continue
-                n = s.ncloc(key, b["name"])
+                if not b.get("analysisDate"):      # imported but never analyzed: no LOC yet
+                    continue
+                n = s.ncloc(key, b["name"], is_main=bool(b.get("isMain")))
                 sizes.append((n, b["name"], b.get("type", ""), b.get("analysisDate", "")))
+                if b.get("isMain"):
+                    main_names.add(b["name"])
             if not sizes:
+                not_analyzed.append(key)
                 continue
             sizes.sort(reverse=True)
             for n, bname, btype, when in sizes:
@@ -402,8 +441,9 @@ def main():
             ranked.append({"project_key": key, "project_name": name, "largest_branch": sizes[0][1],
                            "ncloc": sizes[0][0], "long_lived_branches": len(sizes),
                            "second_largest_ncloc": sizes[1][0] if len(sizes) > 1 else ""})
+            is_main_of[key] = sizes[0][1] in main_names
         except Exception as e:
-            errors.append((key, str(e)))
+            errors.append((key, describe(e)))
         if i % 25 == 0:
             print(f"  ...{i}/{len(projects)}")
     ranked.sort(key=lambda r: -r["ncloc"])
@@ -419,9 +459,9 @@ def main():
     for r in deep:
         key, branch = r["project_key"], r["largest_branch"]
         try:
-            files, truncated = s.files(key, branch)
+            files, truncated = s.files(key, branch, is_main=is_main_of.get(key, False))
         except Exception as e:
-            errors.append((key, f"file listing: {e}"))
+            errors.append((key, f"file listing: {describe(e)}"))
             continue
         tagged = [(p, n, classify(p, config_exts)) for p, n, _ in files]
         cat = Counter()
@@ -498,7 +538,7 @@ def main():
             current, on_project = s.exclusions(key)
         except Exception as e:
             current, on_project = [], False
-            errors.append((key, f"reading sonar.exclusions: {e}"))
+            errors.append((key, f"reading sonar.exclusions: {describe(e)}"))
         own = current if on_project else []
         # existing project patterns are kept as they are (flagged if unsafe); new ones must be safe
         warnings = [f"existing pattern {p} {critical_reason(p, paths=crit_paths)}"
@@ -530,10 +570,8 @@ def main():
 
     # write reports
     def dump(name, rows):
-        if not rows:
-            return
         with open(os.path.join(a.out, name), "w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()) if rows else ["project_key"])
             w.writeheader()
             w.writerows({k: csv_safe(v) for k, v in row.items()} for row in rows)
     summary_rows.sort(key=lambda r: -r["reducible_ncloc"])
@@ -543,6 +581,10 @@ def main():
     dump("4_long_lived_branches_to_reanalyze.csv", branch_rows)
     plan_rows.sort(key=lambda r: -r["reducible_ncloc"])
     dump("5_exclusion_plan.csv", plan_rows)
+    dump("0_skipped_and_errors.csv",
+         [{"project_key": k, "status": "not analyzed yet", "detail": "no analysis on any long-lived branch"}
+          for k in not_analyzed] +
+         [{"project_key": k, "status": "error", "detail": e} for k, e in errors])
 
     total_red = sum(r["reducible_ncloc"] for r in summary_rows)
     deep_loc = sum(r["ncloc"] for r in deep)
@@ -559,10 +601,23 @@ def main():
         print(f"  {r['project_key'][:48]:48} {r['reducible_ncloc']:>11,} ({r['reducible_pct']}%)")
     print(f"\nBranch types seen: {dict(types_seen)}  "
           f"({'short-lived included' if a.include_short else 'short-lived ignored'})")
+    if not_analyzed:
+        print(f"\nSkipped {len(not_analyzed)} project(s) never analyzed on a long-lived branch "
+              "(no LOC to reduce). Listed in 0_skipped_and_errors.csv.")
     if errors:
         print(f"\n{len(errors)} error(s), first 5:")
         for k, e in errors[:5]:
             print(f"  {k}: {e}")
+    n404 = sum(1 for _, e in errors if e.startswith("HTTP 404"))
+    if n404 and n404 >= len(projects) / 2:
+        print(f"\n{n404} of {len(projects)} project(s) returned HTTP 404 when reading LOC, although the project\n"
+              "and branch lists were readable. SonarQube Cloud answers 404 when the token cannot view a\n"
+              "project. Check that:\n"
+              "  1. SONAR_TOKEN is a personal user token (My Account > Security), not a scoped\n"
+              "     organization token or an analysis-only token;\n"
+              "  2. that user has Browse permission on the projects (private projects are not visible\n"
+              "     to organization admins by default);\n"
+              "  3. the same user sees Lines of Code for one of these projects in the SonarQube UI.")
     print(f"\nReports written to {os.path.abspath(a.out)}/")
     if plan_rows:
         print("Next: review 5_exclusion_plan.csv, set apply=yes on approved rows, then run\n"

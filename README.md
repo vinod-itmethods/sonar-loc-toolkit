@@ -392,6 +392,7 @@ In `loc_reduction/`:
 
 | File | Contents |
 |---|---|
+| `0_skipped_and_errors.csv` | Projects left out: never analyzed, or an error with the reason SonarQube gave |
 | `1_projects_ranked_by_loc.csv` | Every project, with the LOC of its largest long-lived branch |
 | `2_reduction_candidates.csv` | Reducible LOC and % per project (upper bound, for review) |
 | `3_loc_by_extension.csv` | LOC per file extension per project (XML / JSON / YAML share) |
@@ -410,6 +411,8 @@ In `apply_runs/`: a backup and a log for each `--apply` run. Keep these until yo
 |---|---|
 | `unrecognized arguments` | A `--` became a long dash `—` when pasted. Retype the command. |
 | `HTTP Error 404` | Wrong organization key (check for a pasted `—` instead of `-`), or wrong region: add `--host https://sonarcloud.io` for EU organizations. |
+| `HTTP 404: Component key ... not found` on many projects | The token's user cannot *Browse* those projects (SonarQube Cloud answers 404, not 403, for private projects). Use a token from a user with Browse permission on them. The projects are listed in `0_skipped_and_errors.csv`. |
+| `Skipped N project(s) never analyzed` | Those projects were imported but have no analysis on a long-lived branch, so they hold no LOC. Nothing to fix. |
 | `HTTP Error 401` | `SONAR_TOKEN` is not set in this terminal, the token has expired, or the token is from the other region (see [SonarQube Cloud region](#sonarqube-cloud-region)). |
 | `HTTP Error 403` | The token's user lacks permission: *Browse* for step 3, *Administer* for step 6. |
 | SSL or connection errors behind a corporate proxy | Set `HTTPS_PROXY=http://<proxy-host>:<port>` before running. |
